@@ -1,0 +1,4 @@
+# 공개 저장소에는 대시보드 페이지(index.html)만 올립니다
+*
+!index.html
+!.gitignore

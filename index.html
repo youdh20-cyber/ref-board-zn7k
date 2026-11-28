@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0D0D0D">
+<title>따라 만들 영상</title>
+<style>
+:root{--o:#FF5A1F;--o2:#fff1ea;--ink:#0D0D0D;--sub:#6b6b70;--line:#e8e8ec;--bg:#F1F1F1;--card:#fff;--ok:#12a150;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+.top{background:var(--ink);color:#fff;padding:22px 18px 18px;padding-top:max(22px,env(safe-area-inset-top))}
+.top small{color:#bbb;font-size:13px}.top h1{margin:4px 0 6px;font-size:24px;line-height:1.3}
+.top p{margin:0;color:#d8d8d8;font-size:14px}
+.count{display:flex;gap:10px;margin-top:16px}
+.count div{flex:1;background:#1f1f22;border-radius:14px;padding:12px}
+.count b{display:block;font-size:26px;line-height:1.1}.count span{font-size:12px;color:#aaa}
+.count .hot b{color:var(--o)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 14px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:0;background:#fff;color:var(--ink);border-radius:999px;padding:10px 16px;font:600 15px/1 inherit;font-family:inherit;min-height:42px;cursor:pointer}
+nav button.on{background:var(--ink);color:#fff}nav .n{margin-left:6px;color:var(--o)}
+nav .sep{flex:none;width:1px;background:#ccc;margin:6px 2px}
+main{max-width:1200px;margin:0 auto;padding:6px 14px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:14px;align-items:start}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card.good{outline:3px solid var(--ok)}.card.bad{opacity:.5}
+.media{position:relative;display:block;aspect-ratio:16/9;background:#222 center/cover no-repeat;color:#fff;text-decoration:none}
+.media.ig{background:linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:16/7}
+.media.ig b{font-size:18px}.media.ig span{font-size:13px;opacity:.9}
+.play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.play:after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.src{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.72);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700}
+.dur{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.72);border-radius:6px;padding:2px 7px;font-size:12px}
+.pad{padding:16px}
+.hero{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hero b{font-size:26px;line-height:1.1}.hero em{font-style:normal;background:var(--o);color:#fff;border-radius:8px;padding:3px 9px;font-weight:700;font-size:14px}
+.title{margin:8px 0 2px;font-size:15px;color:#333;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:13px;color:var(--sub)}
+.idea{margin-top:14px;background:var(--o2);border-radius:14px;padding:14px}
+.idea h3{margin:0 0 6px;font-size:15px;color:var(--o)}
+.md{font-size:15px}.md ul{margin:4px 0;padding-left:18px}.md li{margin:3px 0}.md p{margin:4px 0}
+.warn{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:14px;background:#f4f4f6;color:#555}
+details{margin-top:10px;border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:12px 0;font-weight:700;font-size:15px;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"펼치기 ▾";font-weight:400;color:var(--sub);font-size:13px}
+details[open] summary:after{content:"접기 ▴"}
+.tl{list-style:none;margin:0;padding:0}.tl li{border-left:3px solid var(--o);padding:2px 0 10px 12px;margin-left:4px}
+.tl .t{font-weight:700;color:var(--o)}.tl .r{font-size:14px;color:#333}.tl .r span{color:var(--sub)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btns button{min-height:50px;border-radius:14px;border:2px solid var(--line);background:#fff;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+.btns .g.on{background:var(--ok);border-color:var(--ok);color:#fff}.btns .b.on{background:#8e8e93;border-color:#8e8e93;color:#fff}
+.empty{background:#fff;border-radius:var(--r);padding:36px 20px;text-align:center;color:var(--sub)}
+.empty b{display:block;font-size:18px;color:var(--ink);margin-bottom:6px}
+.info{margin-top:28px;background:#fff;border-radius:var(--r);padding:6px 18px 14px}
+.info h2{font-size:17px;margin:14px 0 6px}.info p,.info li{font-size:14px;color:#333}.info ul{padding-left:18px;margin:6px 0}
+.err{color:#b42318}
+</style></head><body>
+<header class="top">
+ <small id="upd"></small>
+ <h1>따라 만들 영상</h1>
+ <p>해외에서 반응이 크게 온 영상을 매일 아침 골라, 우리 상품으로 바꾼 촬영 아이디어까지 준비해 둡니다.</p>
+ <div class="count" id="count"></div>
+</header>
+<nav id="nav"></nav>
+<main>
+ <div class="grid" id="grid"></div>
+ <section class="info" id="info"></section>
+</main>
+<script>
+const D={"items": [{"key": "261128-RC007mbClgM", "date": "261128", "id": "RC007mbClgM", "src": "yt", "url": "https://youtu.be/RC007mbClgM", "title": "Cleaning an INSANELY Filthy Trunk Lid!", "channel": "The Detail Geek", "base": 17000, "views": 225327, "ratio": 13.3, "likes": 1818, "comments": 19, "sec": 74, "uploaded": "20261030", "analysis": "- ① 훅: 0초부터 말 없이, 위에서 내려다본 고정 샷으로 심하게 더러운 빨간 트렁크와 첫 고압 물줄기가 한 화면에 같이 나온다. 1초 안에 '얼마나 더러운지'와 '물줄기가 지나간 자리만 깨끗해진다'는 게 함께 보인다.\n- ② 본문: 1단계. 3~69초 동안 컷 없이 한 구도로 세척만 이어진다. (제미나이 표의 01:09는 1분 9초를 뜻함)\n- ③ 행동 유도: 69~74초 BEFORE/AFTER를 나란히 보여 줌. 말이나 자막으로 따로 부탁하지 않고 결과 화면으로 끝낸다.\n- ④ 잘된 이유: 제목 'INSANELY Filthy'로 기대를 높이고, 지워진 곳과 안 지워진 곳이 계속 대비돼 끝까지 보게 된다. 컷이 없고 끝이 깔끔해서 다시 돌려 보기도 쉽다(평소의 13배).", "idea": "**A. 코일매트 물세척 한 컷**\n- 훅 첫 문장(화면 글자): «반년 안 씻은 코일매트, 물로만 씻으면 어디까지 빠질까»\n- 0~3초: 바닥에 꺼내 놓은 모래·부스러기 박힌 코일매트를 위에서 내려다본 고정 샷, 바로 첫 물줄기\n- 3~69초: 컷 없이 호스(샤워기)로 한쪽 끝부터 반대쪽 끝까지 씻어 내림, 물소리만\n- 69~74초: 같은 구도로 «세척 전 / 세척 후» 나란히", "watch": "#### 초 단위 타임라인\n| 초 | 화면(무엇이 보이나, 카메라 구도) | 말·화면 글자(원문 → 한국어) | 편집 효과(컷, 확대, 효과음 등) |\n|---|---|---|---|\n| 00:00~01:09 | 파란색 티셔츠를 입은 사람이 실내에서 빨간색 자동차 트렁크 위를 고압세척기로 청소하는 모습, 높은 각도의 전체 샷 | 확인 안 됨 | 컷 변경 없음, 고압세척기 소리 |\n| 01:09~01:13 | 자동차 트렁크 청소 전(BEFORE)과 후(AFTER)의 모습을 나란히 보여주는 화면 | BEFORE → 이전<br>AFTER → 이후 | 컷 전환, 화면 텍스트 효과음 |\n\n#### 훅 포인트 (0~3초)\n- 첫 장면: 파란색 티셔츠를 입은 사람이 고압세척기로 빨간색 자동차 트렁크를 청소하는 모습\n- 첫 말이나 첫 글자(원문 → 한국어, 몇 초에): 확인 안 됨\n- 왜 멈추게 만드나(한 줄): 심하게 더럽혀진 빨간색 자동차 트렁크가 고압세척기로 깨끗하게 씻겨 나가는 모습이 호기심을 유발함\n\n#### 구조\n- 훅 (0~3초): 지저분한 자동차 트렁크 표면에 고압세척기를 뿌리기 시작하는 도입부\n- 본문 (3초~1시간09분): 고압세척기로 자동차 트렁크의 찌든 때를 말끔히 제거하는 과정\n- 행동 유도 (1시간09분~1시간13분): 'BEFORE'와 'AFTER' 비교 화면 제시\n- 음악·소리 분위기 한 줄: 잔잔한 배경음악 없이 고압세척기 물 분사 소리만 들림\n\n(분석: gemini-3.5-flash-lite)", "unrelated": false, "pending": false}, {"key": "261128-PThfh2VeqBs", "date": "261128", "id": "PThfh2VeqBs", "src": "yt", "url": "https://youtu.be/PThfh2VeqBs", "title": "Pressure Washing YEARS of Embedded Dirt!", "channel": "The Detail Geek", "base": 17000, "views": 101326, "ratio": 6.0, "likes": 1400, "comments": 17, "sec": 52, "uploaded": "20261102", "analysis": "- ① 훅: 0초에 위에서 내려다본 오염된 보닛 전체, 1초에 호스로 물을 먼저 적신다. 말 없음. 준비 단계부터 보여 줘서 '이제 시작한다'는 기대를 준다(0~10초).\n- ② 본문: 2단계. 0~10초 물 적시기 → 10~48초 고압수로 왼쪽에서 오른쪽으로 한 방향으로 쓸어 냄. 한 방향이라 얼마나 남았는지가 눈에 보인다.\n- ③ 행동 유도: 48~52초 BEFORE/AFTER 글자와 전후 비교.\n- ④ 잘된 이유: 제목의 'YEARS of'(몇 년 묵은)가 오염의 무게를 키우고, 진행 정도가 눈에 보이는 화면이라 '다 지워질 때까지' 보게 만든다(평소의 6배).", "idea": "**A. 와이퍼 교체 전후**\n- 훅 첫 문장(화면 글자): «1년 넘게 쓴 와이퍼, 바꾸기 전에 한 번만 보세요»\n- 0~10초: 운전석에서 앞유리를 본 구도, 유리에 물을 뿌리고 헌 와이퍼를 한 번 작동(줄무늬가 남는 모습)\n- 10~48초: 헌 와이퍼를 빼고 새 와이퍼를 끼운 뒤, 다시 물을 뿌리고 작동. 유리가 왼쪽에서 오른쪽으로 닦여 나가는 모습을 그대로\n- 48~52초: 같은 구도로 «교체 전 / 교체 후» 나란히", "watch": "#### 초 단위 타임라인\n| 초 | 화면(무엇이 보이나, 카메라 구도) | 말·화면 글자(원문 → 한국어) | 편집 효과(컷, 확대, 효과음 등) |\n|---|---|---|---|\n| 00:00 | 위에서 내려다보는 구도로 지저분한 빨간색 승용차 보닛 전면 | 확인 안 됨 | 확인 안 됨 |\n| 00:01 | 사람이 호스로 물을 뿌리는 모습 | 확인 안 됨 | 확인 안 됨 |\n| 00:10 | 고압 세척기로 보닛 왼쪽부터 오른쪽으로 씻어내는 모습 | 확인 안 됨 | 확인 안 됨 |\n| 00:48 | 깨끗해진 보닛에 'BEFORE' 자막 | BEFORE → 이전 | 텍스트 삽입 |\n| 00:50 | 전후 대비 화면으로 'AFTER' 자막 | AFTER → 이후 | 텍스트 삽입 |\n\n#### 훅 포인트 (0~3초)\n- 첫 장면: 위에서 내려다보는 구도로 심하게 오염된 빨간색 자동차 보닛 전면\n- 첫 말이나 첫 글자(원문 → 한국어, 몇 초에): 확인 안 됨 («말 없음»)\n- 왜 멈추게 만드나(한 줄): 지저분한 차의 모습이 호기심을 유발함\n\n#### 구조\n- 훅 (00:00~00:10): 오염된 자동차 보닛 등장과 세척 시작\n- 본문 (00:10~00:48): 고압 세척기로 보닛을 깨끗이 씻어내는 과정\n- 행동 유도 (00:48~00:52): BEFORE와 AFTER 비교 화면 제시\n- 음악·소리 분위기 한 줄: 물뿌리는 소리와 고압 세척기 소리가 생생하게 들림\n- 말이 없는 영상이면 «말 없음»: «말 없음»\n\n(분석: gemini-3.5-flash-lite)", "unrelated": false, "pending": false}, {"key": "261128-GdkcA1sq888", "date": "261128", "id": "GdkcA1sq888", "src": "yt", "url": "https://youtu.be/GdkcA1sq888", "title": "Brake Rotors RUSTING After a Car Wash? Try This! 🤯", "channel": "Pan The Organizer", "base": 18500, "views": 97272, "ratio": 5.3, "likes": 1516, "comments": 208, "sec": 136, "uploaded": "20261030", "analysis": "관련 없음: 세차 후 브레이크 로터 녹 제거 요령이라 정비·세차 상식이고, 우리 상품(와이퍼·코일매트·실내용품)과 관계없음.", "idea": "(관련 없음)", "watch": "#### 초 단위 타임라인\n| 초 | 화면(무엇이 보이나, 카메라 구도) | 말·화면 글자(원문 → 한국어) | 편집 효과(컷, 확대, 효과음 등) |\n|---|---|---|---|\n| 0~20 | 자동차 휠과 브레이크 로터(녹슨 상태)를 가까이서 비추는 샷, 손가락으로 가리킴, 세정제와 전문가 등장 | \"Hey guys, quick pro tip today...\" → \"여러분, 오늘 간단한 팁입니다...\" | 컷 전환, 줌인 |\n| 20~35 | 클린 바이 판 철분 제거제(Iron Remover) 제품 병과 휠에 뿌리는 과정 | \"we have Thomas here from Lab Auto Detail...\" → \"Lab Auto Detail의 Thomas가...\" | 컷 전환 |\n| 35~59 | 철분 제거제를 로터에 뿌리고 디테일 브러시로 문지른 뒤 보라색으로 변하는 반응 | \"So basically, what we're going to do is spray the iron directly on the rotors...\" → \"기본적으로 로터에 철분을 직접 뿌릴 겁니다...\" | 컷 전환, 줌인 |\n| 59~147 | 고압수로 헹구고 다시 철분 제거를 반복한 뒤 에어건으로 물기를 제거하는 과정 | \"I'm going to rinse the surface like this...\" → \"표면을 이렇게 헹굴 겁니다...\" | 컷 전환 |\n| 147~216 | 에어건으로 휠 전체를 완전히 말리는 과정과 깨끗해진 로터와 휠을 보여주는 클로즈업 | \"So right after, dry everything...\" → \"직후에 모든 것을 말리세요...\" | 컷 전환, 줌인 |\n\n#### 훅 포인트 (0~3초)\n- 첫 장면: 자동차 휠과 녹슨 브레이크 로터 클로즈업\n- 첫 말이나 첫 글자(원문 → 한국어, 몇 초에): \"Hey guys, quick pro tip today...\" → \"여러분, 오늘 간단한 팁입니다...\" (0초)\n- 왜 멈추게 만드나(한 줄): 세차 후 생기는 브레이크 로터의 녹(플래시 러스트)을 제거하는 호기심 유발\n\n#### 구조\n- 훅(0~3초): 녹슨 브레이크 로터와 플래시 러스트 문제 제기\n- 본문(3~211초): 철분 제거제를 이용한 브레이크 로터 세정, 브러시 작업, 고압수 세척 및 에어 건 건조 과정\n- 행동 유도(211~216초): \"If you enjoyed this, leave a comment in the comment section.\" → \"재미있으셨다면 댓글을 남겨주세요.\"\n- 음악·소리 분위기 한 줄: 밝고 경쾌한 설명형 배경 음악과 실제 세차 작업 소리(분사음, 브러시 소리, 에어건 소리)\n- 말이 없는 영상이면 «확인 안 됨»\n\n(분석: gemini-3.5-flash-lite)", "unrelated": true, "pending": false}, {"key": "261128-P-oZiTgLHY8", "date": "261128", "id": "P-oZiTgLHY8", "src": "yt", "url": "https://youtu.be/P-oZiTgLHY8", "title": "This Seat Has Been Through Some Things…", "channel": "The Detail Geek", "base": 17000, "views": 58092, "ratio": 3.4, "likes": 1021, "comments": 16, "sec": 54, "uploaded": "20261113", "analysis": "- ① 훅: 0~3초 바닥에 놓인 얼룩투성이 시트를 위에서 찍은 정지 화면. 말 없음. '저게 깨끗해질까?' 하는 궁금증으로 붙잡는다.\n- ② 본문: 5단계, 3~50초. 브러시로 문지르기(3~10) → 흡입(10~23) → 스팀(23~26) → 다시 문지르기(26~31) → 다시 흡입(31~50). 도구가 자주 바뀌어 지루하지 않다.\n- ③ 행동 유도: 50~52초 세척 전/후 비교 화면.\n- ④ 잘된 이유: 제목 'Has Been Through Some Things…'가 시트에 무슨 일이 있었는지 상상하게 만든다. 흡입할 때 더러운 물이 빠지는 장면이 만족감을 주고, 차 실내 얼룩은 누구나 공감하는 소재(평소의 3.4배).", "idea": "**A. 1년 탄 운전석 코일매트 청소**\n- 훅 첫 문장(화면 글자): «1년 동안 이 매트가 받아낸 것들»\n- 0~3초: 차에서 꺼낸 운전석 코일매트를 바닥에 놓고 위에서 찍은 정지 화면\n- 3~10초: 매트를 들어 탁탁 털기, 떨어지는 모래와 부스러기\n- 10~23초: 청소기로 코일 사이에 남은 것 빨아들이기\n- 23~26초: 물 뿌리기\n- 26~31초: 솔로 문지르기\n- 31~50초: 물로 헹구고 세워서 물기 빼기\n- 50~52초: «청소 전 / 청소 후» 나란히", "watch": "#### 초 단위 타임라인\n| 초 | 화면(무엇이 보이나, 카메라 구도) | 말·화면 글자(원문 → 한국어) | 편집 효과(컷, 확대, 효과음 등) |\n|---|---|---|---|\n| 00:00~00:03 | 바닥에 놓인 얼룩덜룩한 자동차 시트를 위쪽에서 촬영 | 확인 안 됨 | 컷 없음 |\n| 00:03~00:10 | 장갑 낀 손으로 드릴 브러시를 이용해 시트 표면을 문지르는 모습 | 확인 안 됨 | 컷 없음 |\n| 00:10~00:23 | 장갑 낀 손으로 청소기 흡입구를 이용해 시트 세척액과 이물질을 빨아들이는 모습 | 확인 안 됨 | 컷 없음 |\n| 00:23~00:26 | 스팀 분사기로 시트에 스팀을 뿜는 모습 | 확인 안 됨 | 컷 없음 |\n| 00:26~00:31 | 장갑 낀 손으로 드릴 브러시를 이용해 시트를 다시 문지르는 모습 | 확인 안 됨 | 컷 없음 |\n| 00:31~00:50 | 청소기 흡입구로 시트를 다시 빨아들이는 모습 | 확인 안 됨 | 컷 없음 |\n| 00:50~00:52 | 세척 전 더러운 시트와 세척 후 깨끗해진 시트를 나란히 비교하는 화면 | BEFORE → 세척 전<br>AFTER → 세척 후 | 컷 전환, 자막 삽입 |\n\n#### 훅 포인트 (0~3초)\n- 첫 장면: 바닥에 놓인 심한 얼룩이 있는 자동차 시트가 보임\n- 첫 말이나 첫 글자(원문 → 한국어, 몇 초에): «말 없음»\n- 왜 멈추게 만드나(한 줄): 지저분한 시트가 어떻게 깨끗해질지 궁금증을 유발함\n\n#### 구조\n- 훅 → 본문 → 행동 유도를 각각 몇 초~몇 초인지와 한 줄 요약:\n  - 훅: 00:00~00:03 (더러운 자동차 시트 제시)\n  - 본문: 00:03~00:50 (드릴 브러시와 청소기로 시트를 반복 세척하는 과정)\n  - 행동 유도: 00:50~00:52 (세척 전과 후의 극적인 변화 비교)\n- 음악·소리 분위기 한 줄: 세척 장비와 청소기의 작동음, 물 분사 소리가 생생하게 들림\n- 말이 없는 영상이면 «말 없음»이라고 쓰기: «말 없음»\n\n(분석: gemini-3.5-flash-lite)", "unrelated": false, "pending": false}, {"key": "261128-IpltBGMkigY", "date": "261128", "id": "IpltBGMkigY", "src": "yt", "url": "https://youtu.be/IpltBGMkigY", "title": "Unusual Vacuuming...", "channel": "The Detail Geek", "base": 17000, "views": 51503, "ratio": 3.0, "likes": 1133, "comments": 16, "sec": 44, "uploaded": "20261105", "analysis": "- ① 훅: 0초에 낙엽이 수북한 앞유리 아래(와이퍼 밑 카울)를 청소기로 빨아들이는 클로즈업과 함께 첫 말 '오늘 작업 전에 이물질부터 치운다'. 15년 방치된 차라는 이야기로 궁금증을 준다.\n- ② 본문: 장소를 옮겨 가며 3~44초. 앞유리 아래(3~13) → 와이퍼 주변 위쪽(13~28) → 앞유리 틈새(28~34) → 트렁크 주변(34~39) → 문틈(39~44). 컷 없이 카메라만 이동.\n- ③ 행동 유도: 따로 없음(확인 안 됨). 청소 장면으로 그냥 끝난다.\n- ④ 잘된 이유: 'Unusual'(특이한) 청소기 사용이라는 제목에 호기심이 생기고, 낙엽 빨려 들어가는 소리가 ASMR처럼 들린다. 와이퍼 밑에 낙엽이 쌓인 장면은 누구나 본 적 있어 공감된다(평소의 3배).", "idea": "**A. 와이퍼 밑 낙엽 치우고 와이퍼 점검 (가장 잘 맞음)**\n- 훅 첫 말: «가을 지나고 와이퍼 밑 한 번 들춰 보셨어요?»\n- 0~3초: 와이퍼를 세운 채 앞유리 아래에 낙엽이 쌓인 클로즈업, 첫 말\n- 3~13초: 손이나 청소기로 앞유리 아래 낙엽 치우기\n- 13~28초: 와이퍼 고무 날 클로즈업, 끼어 있는 이물질과 닳은 부분 보여 주며 닦기\n- 28~34초: 앞유리 틈새 마무리\n- 34~39초: 헌 고무 날과 새 와이퍼를 나란히 손끝으로 쓸어 보기\n- 39~44초: 새 와이퍼 끼우고 내려놓기로 끝\n\n**B. 차 실내 틈새 청소기 한 바퀴**\n- 훅 첫 말: «시트 사이에 손 넣어 보기 전에 이것부터»\n- 0~3초: 시트와 콘솔 사이 틈에 낀 부스러기 클로즈업, 첫 말\n- 3~13초: 운전석 시트 틈 흡입\n- 13~28초: 코일매트 위·아래 흡입(매트를 들어 바닥까지)\n- 28~34초: 컵홀더 틈\n- 34~39초: 트렁크 바닥\n- 39~44초: 문 아래 틈(도어 실) 흡입으로 끝", "watch": "#### 초 단위 타임라인\n| 초 | 화면(무엇이 낙엽이 쌓인 빨간색 자동차 앞유리 하단과 보닛 사이 부분, 파란색 셔츠를 입고 검은색 장갑을 낀 사람이 진공청소기로 낙엽과 먼지를 빨아들이고 있음. 상체 클로즈업. | 말·화면 글자(원문 → 한국어) | 편집 효과(컷, 확대, 효과음 등) |\n|---|---|---|---|\n| 00:03 | 같은 장소에서 청소기가 왼쪽으로 이동하며 계속 낙엽을 빨아들이는 모습. | «확인 안 됨» → «확인 안 됨» | 컷 전환 없음 |\n| 00:13 | 카메라 앵글이 자동차 운전석 앞유리 상단 쪽으로 이동하여 더 많은 낙엽과 와이퍼 부근을 보여줌. | «확인 안 됨» → «확인 안 됨» | 컷 전환 없음 |\n| 00:28 | 청소기로 앞유리 하단 틈새를 꼼꼼히 청소하는 모습. | «확인 안 됨» → «확인 안 됨» | 컷 전환 없음 |\n| 00:34 | 자동차 뒤쪽 트렁크 부근에 쌓인 낙엽을 청소하는 모습. | «확인 안 됨» → «확인 안 됨» | 컷 전환 없음 |\n| 00:39 | 자동차 문틈(도어 잼) 부분에 낙엽과 흙이 쌓여 있는 모습. | «확인 안 됨» → «확인 안 됨» | 컷 전환 없음 |\n| 00:41 | 청소기로 문틈의 낙엽과 흙을 빨아들이는 모습. | «확인 안 됨» → «확인 안 됨» | 컷 전환 없음 |\n\n#### 훅 포인트 (0~3초)\n- 첫 장면: 낙엽이 수북하게 쌓인 방치된 빨간색 자동차 앞유리 하단을 청소기로 빨아들이는 모습\n- 첫 말이나 첫 글자(원문 → 한국어, 몇 초에): 00:00 \"All right guys, well as I get to work on the car today...\" → \"자 여러분, 오늘 차 작업을 시작하면서...\"\n- 왜 멈추게 만드나(한 줄): 15년 동안 방치되어 낙엽과 먼지로 뒤덮인 자동차를 청소기로 깨끗하게 빨아들이는 시각적 만족감 때문\n\n#### 구조\n- 훅 (0초~3초): 방치된 차의 낙엽 청소 예고\n- 본문 (3초~41초): 자동차 앞유리, 트렁크, 문틈에 쌓인 낙엽과 이물질을 진공청소기로 제거하는 과정\n- 행동 유도 (확인 안 됨): «확인 안 됨»\n- 음악·소리 분위기 한 줄: 잔잔한 배경음악과 함께 진공청소기가 낙엽을 빨아들이는ASMR 같은 소리\n- 말이 없는 영상이면 «말 없음»이라고 쓰기: «확인 안 됨»\n\n(분석: gemini-3.5-flash-lite)", "unrelated": false, "pending": false}], "errors": {}, "reasons": [["오래됨", 17], ["광고 의심", 2]], "total": 24, "cfg": {"지켜볼_채널": ["ChrisFix", "chemicalguys", "TheDetailGeek", "ObsessedGarage", "PanTheOrganizer", "scottykilmer", "CarThrottle", "WeatherTech", "armorall", "griotsgarage", "AdamsPolishes"], "채널당_최근_쇼츠수": 30, "평소_대비_배수": 3, "최소_조회수": 30000, "최소_좋아요_비율": 0.002, "최대_길이_초": 180, "최근_며칠": 60, "하루_최대_선정": 5, "요청_사이_쉬는_초": 3, "인스타": {"계정": ["zachking", "khaby00", "mrbeast", "5.min.crafts", "tasty", "9gag", "ladbible", "natgeo", "nasa", "dudewithsign", "supercarblondie", "topgear", "carthrottle"], "계정당_릴스수": 6, "최근_며칠": 30, "최소_조회수": 1000000, "하루_최대_선정": 5}}};
+const KEY='ref-review-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/&lt;br&gt;/g,' ');
+const man=n=>n>=1e4?(n/1e4).toFixed(n>=1e5?0:1).replace(/\.0$/,'')+'만':n.toLocaleString();
+const day=d=>`${+d.slice(2,4)}월 ${+d.slice(4,6)}일`;
+// 아주 작은 마크다운: 목록(들여쓰기 포함)과 문단만
+function md(s){let h='',lv=0;for(const raw of s.split('\n')){const m=raw.match(/^(\s*)[-*] (.*)$/);
+ if(m){const l=Math.floor(m[1].length/2)+1;while(lv<l){h+='<ul>';lv++}while(lv>l){h+='</ul>';lv--}h+=`<li>${inl(m[2])}</li>`}
+ else{while(lv){h+='</ul>';lv--}if(raw.trim())h+=`<p>${inl(raw.replace(/^#+ /,''))}</p>`}}
+ while(lv){h+='</ul>';lv--}return h}
+// 제미나이 표는 휴대폰에서 읽기 쉽게 «시간줄»로
+function timeline(s){const rows=s.split('\n').filter(l=>l.startsWith('|')&&!/^\|[\s:|-]+\|$/.test(l)).slice(1)
+ .map(l=>l.replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));
+ const rest=s.split('\n').filter(l=>!l.startsWith('|')).join('\n');
+ return (rows.length?'<ul class="tl">'+rows.map(([t,a,b,c])=>`<li><div class="t">${esc(t)}${/초|:/.test(t)?'':'초'}</div>
+ <div class="r">${inl(a)}</div>${b&&!/없음|확인 안 됨/.test(b)?`<div class="r"><span>말·글자</span> ${inl(b)}</div>`:''}
+ ${c?`<div class="r"><span>편집</span> ${inl(c)}</div>`:''}</li>`).join('')+'</ul>':'')+md(rest)}
+const tabs={todo:['확인할 것',i=>!st[i.key]&&!i.unrelated],good:['👍 써볼 것',i=>st[i.key]==='good'],
+ bad:['패스한 것',i=>st[i.key]==='bad'],unrel:['관련 없음',i=>i.unrelated&&!st[i.key]],all:['전체',()=>true]};
+const srcs={all:'유튜브+인스타',yt:'유튜브',ig:'인스타'};
+let tab='todo',src='all';
+function render(){
+ const it=D.items.filter(i=>src==='all'||i.src===src), last=D.items[0]?.date;
+ document.getElementById('upd').textContent=last?`마지막 업데이트 · ${day(last)} 아침`:'아직 모은 영상이 없어요';
+ const todo=D.items.filter(tabs.todo[1]).length;
+ document.getElementById('count').innerHTML=
+  `<div class="hot"><b>${todo}</b><span>확인할 영상</span></div><div><b>${D.items.filter(tabs.good[1]).length}</b><span>써볼 것</span></div><div><b>${man(D.total)}</b><span>살펴본 영상</span></div>`;
+ document.getElementById('nav').innerHTML=Object.entries(tabs).map(([k,[l,f]])=>
+  `<button class="${k===tab?'on':''}" data-t="${k}">${l}<span class="n">${it.filter(f).length}</span></button>`).join('')
+  +'<span class="sep"></span>'+Object.entries(srcs).map(([k,l])=>`<button class="${k===src?'on':''}" data-s="${k}">${l}</button>`).join('');
+ const list=it.filter(tabs[tab][1]);
+ document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):
+  `<div class="empty"><b>${tab==='todo'?'다 확인했어요 👏':'아직 없어요'}</b>${tab==='todo'?'내일 아침 8시 35분에 새 영상을 모아 둘게요.':'영상 카드의 버튼을 누르면 여기로 옮겨져요.'}</div>`;
+}
+function card(i){
+ const s=st[i.key], yt=i.src==='yt';
+ const media=yt?`<a class="media" href="${i.url}" target="_blank" rel="noopener" style="background-image:url(https://i.ytimg.com/vi/${i.id}/hqdefault.jpg)">
+   <span class="src">▶ 유튜브</span><span class="play"></span><span class="dur">${i.sec}초</span></a>`
+  :`<a class="media ig" href="${i.url}" target="_blank" rel="noopener"><span class="src">인스타그램</span><b>인스타에서 영상 보기 ›</b><span>${i.sec}초 릴스</span></a>`;
+ const hero=`<div class="hero"><b>조회수 ${man(i.views)}</b>${yt&&i.ratio?`<em>평소의 ${i.ratio}배</em>`:'<em>100만+ 릴스</em>'}</div>`;
+ let main='';
+ if(i.unrelated)main=`<div class="warn">🚫 우리 상품과 관계없는 영상이에요. ${esc(i.analysis.replace(/^관련 없음:?\s*/,''))}</div>`;
+ else if(i.pending)main=`<div class="warn">⏳ 아직 분석 전이에요. 내일 아침에 채워져요.</div>`;
+ else main=`<div class="idea"><h3>💡 우리 가게 버전으로 찍기</h3><div class="md">${md(i.idea)}</div></div>
+  <details><summary>왜 잘됐을까?</summary><div class="md">${md(i.analysis)}</div></details>`;
+ const watch=i.watch&&!/생략|실패|안 함/.test(i.watch.slice(0,40))?`<details><summary>⏱ 초 단위로 뜯어보기</summary>${timeline(i.watch)}</details>`:'';
+ return `<article class="card ${s||''}">${media}<div class="pad">${hero}
+  <div class="title">${esc(i.title)}</div>
+  <div class="meta">${esc(i.channel)} · 좋아요 ${man(i.likes)} · 댓글 ${man(i.comments)} · ${day(i.date)} 수집</div>
+  ${main}${watch}
+  <div class="btns"><button class="g ${s==='good'?'on':''}" data-k="${i.key}" data-v="good">👍 써볼래요</button>
+  <button class="b ${s==='bad'?'on':''}" data-k="${i.key}" data-v="bad">패스</button></div></div></article>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;render();return}
+ const c=e.target.closest('[data-s]');if(c){src=c.dataset.s;render();return}
+ const b=e.target.closest('[data-k]');if(b){const k=b.dataset.k;st[k]=st[k]===b.dataset.v?undefined:b.dataset.v;save();render()}
+});
+const c=D.cfg, g=c['인스타']||{};
+const R=Object.fromEntries(D.reasons);
+document.getElementById('info').innerHTML=`
+ <h2>영상은 이렇게 골랐어요</h2>
+ <p><b>▶ 유튜브</b> · 세차·차량관리 같은 <b>자동차 쪽 해외 채널 ${c['지켜볼_채널'].length}곳</b>을 지켜보다가, 그 채널이 <b>평소 받는 조회수보다 ${c['평소_대비_배수']}배 넘게</b> 나온 쇼츠만 골라요. 주제는 채널로만 고르기 때문에 가끔 상품과 관계없는 영상(정비, 슈퍼카 등)도 섞이고, 그런 건 «관련 없음»으로 따로 빼 둬요.</p>
+ <p><b>인스타그램</b> · 카테고리 상관없이 큰 계정 ${(g['계정']||[]).length}곳의 최근 ${g['최근_며칠']||30}일 릴스 중 <b>조회수 ${man(g['최소_조회수']||1e6)} 이상</b>만 골라요. 다른 분야라도 구성과 훅을 우리 상품에 옮겨 쓰기 위해서예요.</p>
+ <h2>걸러낸 영상</h2>
+ <ul>${D.reasons.map(([r,n])=>`<li>${esc({'오래됨':'너무 오래된 영상','광고 의심':'광고로 조회수를 올린 것 같은 영상','길이 초과':'너무 긴 영상','조회수 부족':'조회수가 기준보다 낮은 영상','평소 대비 낮음':'평소와 비슷한 영상','하루 최대 넘침':'하루 개수를 넘어 다음으로 미룬 영상'}[r]||r)} ${n}개</li>`).join('')||'<li>없음</li>'}</ul>
+ <h2>보는 법</h2>
+ <ul><li>썸네일을 누르면 원본 영상이 열려요.</li><li>«우리 가게 버전으로 찍기»가 바로 따라 할 아이디어예요.</li>
+ <li>👍 써볼래요 / 패스 표시는 <b>이 휴대폰(또는 이 PC)에만</b> 저장돼요.</li></ul>
+ ${Object.keys(D.errors).length?`<h2>수집 중 문제</h2><p class="err">${Object.entries(D.errors).map(([d,l])=>`${day(d)}: ${l.map(esc).join(' / ')}`).join('<br>')}</p>`:''}`;
+render();
+</script></body></html>
