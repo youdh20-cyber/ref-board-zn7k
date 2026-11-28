@@ -27,6 +27,13 @@ main{max-width:1200px;margin:0 auto;padding:6px 14px 40px}
 .media{position:relative;display:block;aspect-ratio:16/9;background:#222 center/cover no-repeat;color:#fff;text-decoration:none}
 .media.ig{background:linear-gradient(135deg,#f58529,#dd2a7b 55%,#8134af);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:16/7}
 .media.ig b{font-size:18px}.media.ig span{font-size:13px;opacity:.9}
+button.media{width:100%;border:0;padding:0;cursor:pointer;font-family:inherit}
+.media.ig .play{position:static;margin:0 0 4px}
+.player{background:#000;display:flex;justify-content:center}
+.player iframe{border:0;display:block;width:100%;background:#000}
+.player.yt iframe{aspect-ratio:9/16;max-height:78vh;width:auto;max-width:100%;height:78vh}
+.player.ig{background:#fff}.player.ig iframe{height:min(720px,88vh);max-width:480px}
+.orig{float:right;font-size:13px;color:var(--sub);text-decoration:none;margin-top:6px}
 .play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
 .play:after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .src{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.72);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700}
@@ -106,9 +113,11 @@ function render(){
 }
 function card(i){
  const s=st[i.key], yt=i.src==='yt';
- const media=yt?`<a class="media" href="${i.url}" target="_blank" rel="noopener" style="background-image:url(https://i.ytimg.com/vi/${i.id}/hqdefault.jpg)">
-   <span class="src">▶ 유튜브</span><span class="play"></span><span class="dur">${i.sec}초</span></a>`
-  :`<a class="media ig" href="${i.url}" target="_blank" rel="noopener"><span class="src">인스타그램</span><b>인스타에서 영상 보기 ›</b><span>${i.sec}초 릴스</span></a>`;
+ // 처음엔 가벼운 표지만, 누르면 그 자리에서 공식 임베드로 재생 (영상을 우리가 저장·재게시하지 않음)
+ const media=yt?`<button class="media" data-play="${i.key}" style="background-image:url(https://i.ytimg.com/vi/${i.id}/hqdefault.jpg)">
+   <span class="src">▶ 유튜브</span><span class="play"></span><span class="dur">${i.sec}초 · 눌러서 재생</span></button>`
+  :`<button class="media ig" data-play="${i.key}"><span class="src">인스타그램</span><span class="play"></span><b>여기서 바로 보기</b><span>${i.sec}초 릴스</span></button>`;
+ const orig=`<a class="orig" href="${i.url}" target="_blank" rel="noopener">${yt?'유튜브':'인스타'} 앱에서 열기 ›</a>`;
  const hero=`<div class="hero"><b>조회수 ${man(i.views)}</b>${yt&&i.ratio?`<em>평소의 ${i.ratio}배</em>`:'<em>100만+ 릴스</em>'}</div>`;
  let main='';
  if(i.unrelated)main=`<div class="warn">🚫 우리 상품과 관계없는 영상이에요. ${esc(i.analysis.replace(/^관련 없음:?\s*/,''))}</div>`;
@@ -116,14 +125,19 @@ function card(i){
  else main=`<div class="idea"><h3>💡 우리 가게 버전으로 찍기</h3><div class="md">${md(i.idea)}</div></div>
   <details><summary>왜 잘됐을까?</summary><div class="md">${md(i.analysis)}</div></details>`;
  const watch=i.watch&&!/생략|실패|안 함/.test(i.watch.slice(0,40))?`<details><summary>⏱ 초 단위로 뜯어보기</summary>${timeline(i.watch)}</details>`:'';
- return `<article class="card ${s||''}">${media}<div class="pad">${hero}
+ return `<article class="card ${s||''}">${playing.has(i.key)?player(i):media}<div class="pad">${hero}${orig}
   <div class="title">${esc(i.title)}</div>
   <div class="meta">${esc(i.channel)} · 좋아요 ${man(i.likes)} · 댓글 ${man(i.comments)} · ${day(i.date)} 수집</div>
   ${main}${watch}
   <div class="btns"><button class="g ${s==='good'?'on':''}" data-k="${i.key}" data-v="good">👍 써볼래요</button>
   <button class="b ${s==='bad'?'on':''}" data-k="${i.key}" data-v="bad">패스</button></div></div></article>`;
 }
+const playing=new Set();
+const player=i=>i.src==='yt'
+ ?`<div class="player yt"><iframe src="https://www.youtube-nocookie.com/embed/${i.id}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(i.title)}"></iframe></div>`
+ :`<div class="player ig"><iframe src="https://www.instagram.com/reel/${i.id}/embed/" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" title="${esc(i.title)}"></iframe></div>`;
 document.addEventListener('click',e=>{
+ const p=e.target.closest('[data-play]');if(p){playing.add(p.dataset.play);render();return}
  const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;render();return}
  const c=e.target.closest('[data-s]');if(c){src=c.dataset.s;render();return}
  const b=e.target.closest('[data-k]');if(b){const k=b.dataset.k;st[k]=st[k]===b.dataset.v?undefined:b.dataset.v;save();render()}
